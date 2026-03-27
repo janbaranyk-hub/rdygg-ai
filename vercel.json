@@ -1,0 +1,13 @@
+{
+  "buildCommand": "npm run build:vercel",
+  "outputDirectory": "packages/widget/dist",
+  "functions": {
+    "api/chat.ts": {
+      "maxDuration": 60
+    }
+  },
+  "rewrites": [
+    { "source": "/log.txt", "destination": "/api/chat" },
+    { "source": "/api/chat", "destination": "/api/chat" }
+  ]
+}

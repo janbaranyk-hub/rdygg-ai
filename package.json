@@ -1,0 +1,21 @@
+{
+  "name": "rdy-chat",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev:api & npm run dev:widget",
+    "dev:api": "npm run dev --workspace=packages/api",
+    "dev:widget": "npm run dev --workspace=packages/widget",
+    "build": "npm run build --workspace=packages/api && npm run build --workspace=packages/widget",
+    "build:vercel": "npm run build:spa --workspace=packages/widget"
+  },
+  "devDependencies": {
+    "@vercel/node": "^5.6.21"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.3.1"
+  }
+}
